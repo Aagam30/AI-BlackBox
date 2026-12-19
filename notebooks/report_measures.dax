@@ -1,0 +1,9 @@
+DEFINE
+ MEASURE 'call_cost'[Model calls] = COUNTROWS('call_cost')
+ MEASURE 'call_cost'[Failed calls] = SUM('call_cost'[failures])
+ MEASURE 'call_cost'[Unpriced] = [Model calls] - SUM('call_cost'[priced_calls])
+ MEASURE 'call_cost'[Est. cost (USD)] = ROUND(SUM('call_cost'[estimated_usd]), 2)
+ MEASURE 'call_cost'[P95 latency (s)] = ROUND(PERCENTILE.INC('call_cost'[duration_ms], 0.95) / 1000, 2)
+ MEASURE 'call_cost'[Failure rate (%)] = ROUND(100 * DIVIDE([Failed calls], [Model calls]), 2)
+ MEASURE 'call_cost'[Tokens (M)] = ROUND(SUM('call_cost'[total_tokens]) / 1000000, 2)
+EVALUATE ROW("Calls", [Model calls], "Failures", [Failed calls], "Unknown", [Unpriced], "USD", [Est. cost (USD)], "P95", [P95 latency (s)], "Fail %", [Failure rate (%)], "Tokens", [Tokens (M)])
