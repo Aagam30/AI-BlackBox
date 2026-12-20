@@ -1,6 +1,6 @@
 # AI BlackBox · 2-minute demo
 
-Use the local demo on its own or follow [the setup instructions](README.md) to recreate the Fabric pipeline, report and dashboard in your workspace.
+Use the local demo on its own or follow [the setup instructions](IMPLEMENTATION.md) to recreate the Fabric pipeline, report and dashboard in your workspace.
 
 ## 0:00–0:25 | Explain the problem
 
@@ -10,7 +10,7 @@ The source is a historical public Azure GitHub Copilot Coding Agent trace. Model
 
 ## 0:25–0:55 | Show the replay
 
-In the project folder, run this read-only walkthrough after README Step 1. Press Enter to advance.
+In the project folder, run this read-only walkthrough after Step 1 in the implementation guide. Press Enter to advance.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/demo.py --pause
